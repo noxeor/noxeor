@@ -1,4 +1,16 @@
 {
-  "name": "Starter Demo",
-  "description": "Placeholder starter demo"
+  "metadata": {
+    "projectName": "Starter Demo"
+  },
+  "components": [
+    {
+      "ID": "C001",
+      "Name": "Fireball",
+      "Type": "Card",
+      "Cost": 3,
+      "Power": 5
+    }
+  ],
+  "variables": [],
+  "designPrinciples": []
 }
