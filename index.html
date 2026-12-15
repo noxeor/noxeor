@@ -137,6 +137,14 @@ Add Principle
 
 <script>
 
+window.onerror = function(msg, url, line, col, error) {
+  alert(
+    "JS ERROR:\n" +
+    msg +
+    "\nLine: " + line
+  );
+};
+
 const DB_NAME="NoxeorDB";
 const STORE_NAME="projects";
 
