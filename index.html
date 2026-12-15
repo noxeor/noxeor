@@ -137,14 +137,6 @@ Add Principle
 
 <script>
 
-window.onerror = function(msg, url, line, col, error) {
-  alert(
-    "JS ERROR:\n" +
-    msg +
-    "\nLine: " + line
-  );
-};
-
 const DB_NAME="NoxeorDB";
 const STORE_NAME="projects";
 
@@ -370,4 +362,201 @@ function addRow(){
 
 const newRow={};
 
-project.columns
+project.columns.forEach(
+c=>newRow[c]=""
+);
+
+project.components.push(newRow);
+
+renderTable();
+
+saveProject();
+
+}
+
+function deleteRow(index){
+
+project.components.splice(index,1);
+
+renderTable();
+
+saveProject();
+
+}
+
+function addColumn(){
+
+const name=
+prompt("Column Name");
+
+if(!name) return;
+
+project.columns.push(name);
+
+project.components.forEach(
+r=>r[name]=""
+);
+
+renderTable();
+
+saveProject();
+
+}
+
+function renderVariables(){
+
+const div=
+document.getElementById(
+"variablesContainer"
+);
+
+div.innerHTML="";
+
+project.variables.forEach(v=>{
+
+div.innerHTML+=`
+<div class="bg-slate-800 p-2 mb-2 rounded">
+${v.name} = ${v.value}
+</div>
+`;
+
+});
+
+}
+
+function addVariable(){
+
+const name=
+prompt("Variable Name");
+
+if(!name) return;
+
+const value=
+prompt("Value");
+
+project.variables.push({
+name,
+value
+});
+
+renderVariables();
+
+saveProject();
+
+}
+
+function renderPrinciples(){
+
+const div=
+document.getElementById(
+"principlesContainer"
+);
+
+div.innerHTML="";
+
+project.designPrinciples.forEach(p=>{
+
+div.innerHTML+=`
+<div class="bg-slate-800 p-2 mb-2 rounded">
+${p.text}
+</div>
+`;
+
+});
+
+}
+
+function addPrinciple(){
+
+const text=
+prompt("Principle");
+
+if(!text) return;
+
+project.designPrinciples.push({
+text
+});
+
+renderPrinciples();
+
+saveProject();
+
+}
+
+function exportJSON(){
+
+const blob=
+new Blob(
+[
+JSON.stringify(
+project,
+null,
+2
+)
+],
+{
+type:"application/json"
+}
+);
+
+const a=
+document.createElement("a");
+
+a.href=
+URL.createObjectURL(blob);
+
+a.download=
+"noxeor-project.json";
+
+a.click();
+
+}
+
+function exportCSV(){
+
+const csv=
+Papa.unparse(
+project.components
+);
+
+const blob=
+new Blob(
+[csv],
+{
+type:"text/csv"
+}
+);
+
+const a=
+document.createElement("a");
+
+a.href=
+URL.createObjectURL(blob);
+
+a.download=
+"components.csv";
+
+a.click();
+
+}
+
+async function init(){
+
+await initDB();
+
+await loadProject();
+
+renderTable();
+
+renderVariables();
+
+renderPrinciples();
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>
