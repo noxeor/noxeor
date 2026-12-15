@@ -1,1 +1,3 @@
-Noxeor assets directory placeholder.
+This directory stores project assets and uploaded files.
+
+Future versions may automatically manage this folder.

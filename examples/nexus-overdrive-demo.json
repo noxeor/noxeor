@@ -1,4 +1,21 @@
 {
-  "name": "Nexus Overdrive Demo",
-  "description": "Placeholder Nexus Overdrive demo"
+  "metadata": {
+    "projectName": "Nexus Overdrive"
+  },
+  "variables": [
+    {
+      "name": "ActionsPerRound",
+      "value": 3
+    },
+    {
+      "name": "BlindTrekCost",
+      "value": 2
+    }
+  ],
+  "designPrinciples": [
+    "No Memory Mechanics",
+    "Immediate Resolution",
+    "Position Matters",
+    "Action Economy First"
+  ]
 }
