@@ -1,2 +1,0 @@
-function exportJSON() {}
-function exportCSV() {}
