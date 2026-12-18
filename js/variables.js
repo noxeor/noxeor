@@ -1,0 +1,2 @@
+function renderVariables() {}
+function addVariable() {}
