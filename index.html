@@ -1,139 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noxeor v0.1.0-alpha</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-
-</head>
-
-<body class="bg-slate-900 text-white h-full">
-
-<div class="flex h-screen">
-
-<!-- Sidebar -->
-
-<div class="w-64 bg-slate-800 flex flex-col p-4 gap-2">
-
-<h1 class="text-2xl font-bold mb-4">
-Noxeor
-</h1>
-
-<button class="touch-btn bg-slate-700 rounded p-2"
-onclick="showView('components')">
-Components
-</button>
-
-<button class="touch-btn bg-slate-700 rounded p-2"
-onclick="showView('variables')">
-Variables
-</button>
-
-<button class="touch-btn bg-slate-700 rounded p-2"
-onclick="showView('principles')">
-Design Principles
-</button>
-
-<hr class="border-slate-600 my-2">
-
-<button class="touch-btn bg-blue-700 rounded p-2"
-onclick="exportJSON()">
-Backup JSON
-</button>
-
-<button class="touch-btn bg-green-700 rounded p-2"
-onclick="exportCSV()">
-Export CSV
-</button>
-
-</div>
-
-<!-- Main -->
-
-<div class="flex-1 overflow-auto p-4">
-
-<div id="componentsView">
-
-<h2 class="text-xl font-bold mb-4">
-Data Studio
-</h2>
-
-<div class="flex gap-2 mb-4 flex-wrap">
-
-<button class="touch-btn bg-green-700 px-4 rounded"
-onclick="addRow()">
-Add Row
-</button>
-
-<button class="touch-btn bg-blue-700 px-4 rounded"
-onclick="addColumn()">
-Add Column
-</button>
-
-</div>
-
-<div class="overflow-auto">
-<table id="dataTable"
-class="min-w-full border border-slate-700">
-</table>
-</div>
-
-</div>
-
-<div id="variablesView" class="hidden">
-
-<h2 class="text-xl font-bold mb-4">
-Variables
-</h2>
-
-<div class="flex gap-2 mb-4">
-<button class="bg-green-700 p-2 rounded"
-onclick="addVariable()">
-Add Variable
-</button>
-</div>
-
-<div id="variablesContainer"></div>
-
-</div>
-
-<div id="principlesView" class="hidden">
-
-<h2 class="text-xl font-bold mb-4">
-Design Principles
-</h2>
-
-<div class="flex gap-2 mb-4">
-<button class="bg-green-700 p-2 rounded"
-onclick="addPrinciple()">
-Add Principle
-</button>
-</div>
-
-<div id="principlesContainer"></div>
-
-</div>
-
-</div>
-
-</div>
-
-<link rel="stylesheet" href="css/app.css">
-
-<script src="https://cdn.tailwindcss.com">\</script>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js">\</script>
-
-<script src="scripts/project.js"></script>
-<script src="scripts/db.js"></script>
-<script src="scripts/components.js"></script>
-<script src="scripts/variables.js"></script>
-<script src="scripts/principles.js"></script>
-<script src="scripts/export.js"></script>
-<script src="scripts/app.js"></script>
-
-
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Noxeor v0.1.0-alpha
+  </title>
+  <link href="css/app.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <h1>
+    Noxeor
+    <small>
+     v0.1.0-alpha
+    </small>
+   </h1>
+   <span id="status" role="status">
+    Starting...
+   </span>
+  </header>
+  <nav aria-label="Workspace">
+   <button data-view="components">
+    Components
+   </button>
+   <button data-view="variables">
+    Variables
+   </button>
+   <button data-view="principles">
+    Design Principles
+   </button>
+   <button data-view="assets">
+    Assets
+   </button>
+  </nav>
+  <main>
+   <section id="componentsView">
+    <h2>
+     Data Studio
+    </h2>
+    <div class="toolbar">
+     <button id="addRow">
+      Add row
+     </button>
+     <button id="addColumn">
+      Add column
+     </button>
+     <button id="importCsv">
+      Import CSV
+     </button>
+     <button id="exportCsv">
+      Export CSV
+     </button>
+     <button id="exportJson">
+      Backup JSON
+     </button>
+     <button id="importJson">
+      Restore JSON
+     </button>
+    </div>
+    <div class="table-scroll">
+     <table id="dataTable">
+     </table>
+    </div>
+   </section>
+   <section hidden="" id="variablesView">
+    <h2>
+     Variables
+    </h2>
+    <button id="addVariable">
+     Add variable
+    </button>
+    <div id="variablesContainer">
+    </div>
+   </section>
+   <section hidden="" id="principlesView">
+    <h2>
+     Design Principles
+    </h2>
+    <button id="addPrinciple">
+     Add principle
+    </button>
+    <div id="principlesContainer">
+    </div>
+   </section>
+   <section hidden="" id="assetsView">
+    <h2>
+     Assets
+    </h2>
+    <p>
+     Asset storage arrives in v0.2.0-alpha.
+    </p>
+   </section>
+   <input accept=".csv,text/csv" hidden="" id="fileCsv" type="file"/>
+   <input accept=".json,application/json" hidden="" id="fileJson" type="file"/>
+  </main>
+  <script defer="" src="scripts/project.js">
+  </script>
+  <script defer="" src="scripts/db.js">
+  </script>
+  <script defer="" src="scripts/components.js">
+  </script>
+  <script defer="" src="scripts/variables.js">
+  </script>
+  <script defer="" src="scripts/principles.js">
+  </script>
+  <script defer="" src="scripts/export.js">
+  </script>
+  <script defer="" src="scripts/app.js">
+  </script>
+ </body>
 </html>
+
