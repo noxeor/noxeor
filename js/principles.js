@@ -1,0 +1,2 @@
+function renderPrinciples() {}
+function addPrinciple() {}
